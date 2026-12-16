@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlopFilter</string>
+    <string name="service_label">SlopFilter Reel reader</string>
+    <string name="service_description">SlopFilter reads the creator name, caption, hashtags and AI label of the Instagram Reel on your screen, on this phone only, so it can cover Reels that match the rules you set. It never taps, swipes or changes anything in Instagram, and nothing leaves your phone.</string>
+</resources>
