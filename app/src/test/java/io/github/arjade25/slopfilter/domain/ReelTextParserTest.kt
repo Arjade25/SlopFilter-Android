@@ -24,6 +24,13 @@ class ReelTextParserTest {
         assertTrue(ReelTextParser.looksLikeReels(reelsScreen))
     }
 
+    @Test fun `reads hindi hashtags whole`() {
+        val s = ReelTextParser.parse(listOf(
+            NodeText("com.instagram.android:id/clips_caption_component", "नया गाना #हिंदी #AIart", null),
+        ))
+        assertEquals(setOf("हिंदी", "aiart"), s.hashtags)
+    }
+
     @Test fun `detects sponsored reels`() {
         val s = ReelTextParser.parse(reelsScreen + NodeText(null, "Sponsored", null))
         assertTrue(s.isAd)

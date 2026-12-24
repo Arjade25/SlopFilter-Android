@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
+import io.github.arjade25.slopfilter.domain.KeywordMatcher
 import io.github.arjade25.slopfilter.domain.ReelTextParser
 import io.github.arjade25.slopfilter.domain.UserRules
 import kotlinx.coroutines.flow.Flow
@@ -55,8 +56,8 @@ class RulesRepository(private val context: Context, private val dao: RulesDao) {
     suspend fun unblockCreator(handle: String) = dao.removeCreator(handle)
 
     suspend fun addKeyword(raw: String) {
-        val keyword = raw.trim().lowercase()
-        if (keyword.isNotEmpty()) dao.addKeyword(KeywordRule(keyword))
+        val keyword = KeywordMatcher.normalize(raw)
+        if (keyword.isNotEmpty() && keyword != "#" && keyword != "*") dao.addKeyword(KeywordRule(keyword))
     }
 
     suspend fun removeKeyword(keyword: String) = dao.removeKeyword(keyword)

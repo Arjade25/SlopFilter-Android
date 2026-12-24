@@ -30,6 +30,20 @@ class RuleEngineTest {
         assertTrue(RuleEngine.evaluate(reel(caption = null, hashtags = setOf("brainrot")), rules) is Decision.Hide)
     }
 
+    @Test fun `keyword ai does not hide a reel that says said`() {
+        val rules = UserRules(keywords = setOf("ai"))
+        assertEquals(Decision.Show, RuleEngine.evaluate(reel(caption = "She said hi to the train"), rules))
+        assertTrue(RuleEngine.evaluate(reel(caption = "Made with AI"), rules) is Decision.Hide)
+        assertTrue(RuleEngine.evaluate(reel(caption = "x", hashtags = setOf("ai")), rules) is Decision.Hide)
+        assertEquals(Decision.Show, RuleEngine.evaluate(reel(caption = "x", hashtags = setOf("aiart")), rules))
+    }
+
+    @Test fun `prefix and hashtag keywords work through the engine`() {
+        assertTrue(RuleEngine.evaluate(reel(hashtags = setOf("aiart")), UserRules(keywords = setOf("ai*"))) is Decision.Hide)
+        assertEquals(Decision.Show, RuleEngine.evaluate(reel(caption = "aiart"), UserRules(keywords = setOf("#aiart"))))
+        assertTrue(RuleEngine.evaluate(reel(hashtags = setOf("aiart")), UserRules(keywords = setOf("#aiart"))) is Decision.Hide)
+    }
+
     @Test fun `ads are never covered`() {
         val rules = UserRules(blockedHandles = setOf("creator"), hideAiLabelled = true)
         assertEquals(Decision.Show, RuleEngine.evaluate(reel(ai = true, ad = true), rules))

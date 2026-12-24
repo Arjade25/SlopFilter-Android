@@ -28,13 +28,8 @@ object RuleEngine {
             return Decision.Hide("Instagram labels this Reel as AI")
         }
 
-        val haystack = buildString {
-            append(reel.caption.orEmpty().lowercase())
-            reel.hashtags.forEach { append(" #").append(it) }
-        }
         rules.keywords.firstOrNull { keyword ->
-            val k = keyword.trim().lowercase()
-            k.isNotEmpty() && haystack.contains(k)
+            KeywordMatcher.matches(keyword, reel.caption, reel.hashtags)
         }?.let { return Decision.Hide("Matches your keyword \"$it\"") }
 
         return Decision.Show
