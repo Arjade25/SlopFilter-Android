@@ -6,7 +6,7 @@ v1 hides a Reel automatically **only by rules the user writes**:
 
 - creators on the user's blocklist
 - Reels Instagram labels with "AI info" (optional switch)
-- captions or hashtags matching the user's keywords
+- captions or hashtags matching the user's keywords. Keywords match whole words, so `ai` does not match "said". `ai*` matches the start of a word ("aiart"), and `#aiart` matches that exact hashtag.
 
 Ads are never covered. The app never taps, swipes or changes anything in Instagram, and nothing leaves the phone.
 
@@ -38,6 +38,6 @@ The cover fills the top 75% of the screen so you can still swipe to the next Ree
 3. Open Instagram Reels, then come back to the **Debug** tab and check that the handle, caption and AI label were read. If they say "not found", expand **Show raw texts** and adjust the id hints in `ReelTextParser.kt`.
 4. Add a creator you see to the **Blocklist**, go back to Reels and confirm their Reels get covered.
 5. Tap **Show it anyway** and confirm that Reel stays visible; swipe to the next one.
-6. Try a keyword, and the **Hide AI-labelled Reels** switch on a Reel that shows "AI info".
+6. Add the keyword `ai` and confirm a Reel whose caption says "said" is not covered, while one saying "made with AI" or tagged `#ai` is. Then try the **Hide AI-labelled Reels** switch on a Reel that shows "AI info".
 7. Leave Instagram while a Reel is covered and confirm the cover disappears.
 8. Check a sponsored Reel is never covered.

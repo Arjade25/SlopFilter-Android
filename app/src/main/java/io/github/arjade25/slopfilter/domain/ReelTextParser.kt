@@ -14,7 +14,8 @@ object ReelTextParser {
     private val AD_TEXTS = setOf("sponsored", "ad", "paid partnership")
 
     private val HANDLE_REGEX = Regex("^@?[A-Za-z0-9._]{2,30}$")
-    private val HASHTAG_REGEX = Regex("#([\\p{L}\\p{N}_]+)")
+    // \p{M} keeps vowel signs, so a Hindi tag like #हिंदी is read whole.
+    private val HASHTAG_REGEX = Regex("#([\\p{L}\\p{N}\\p{M}_\\u200C\\u200D]+)")
 
     fun parse(nodes: List<NodeText>): ReelSnapshot {
         val texts = nodes.mapNotNull { n ->

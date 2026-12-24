@@ -148,6 +148,8 @@ private fun KeywordsTab(repository: RulesRepository) {
     val scope = rememberCoroutineScope()
     EditableList(
         label = "Keyword or #hashtag",
+        hint = "Matches whole words in the caption and hashtags. Use #tag for one exact hashtag, " +
+            "and end a word with * to match its start (ai* also matches \"aiart\").",
         items = keywords.map { it.keyword },
         onAdd = { scope.launch { repository.addKeyword(it) } },
         onRemove = { scope.launch { repository.removeKeyword(it) } },
@@ -158,6 +160,7 @@ private fun KeywordsTab(repository: RulesRepository) {
 private fun EditableList(
     label: String,
     items: List<String>,
+    hint: String? = null,
     onAdd: (String) -> Unit,
     onRemove: (String) -> Unit,
 ) {
@@ -176,6 +179,9 @@ private fun EditableList(
                 if (input.isNotBlank()) onAdd(input)
                 input = ""
             }) { Text("Add") }
+        }
+        if (hint != null) {
+            Text(hint, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall)
         }
         if (items.isEmpty()) {
             Text("Nothing here yet.", Modifier.padding(top = 16.dp))
